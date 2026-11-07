@@ -1,6 +1,7 @@
 import { HomeHero } from "@/components/sections/HomeHero";
 import { Work, TrainingBridge, CTA } from "@/components/sections/HomeSections";
 import { ServiceCards } from "@/components/sections/ServiceCards";
+import { Products } from "@/components/sections/Products";
 import { Bento } from "@/components/sections/Bento";
 import { AISecurity } from "@/components/sections/AISecurity";
 import { Methodology } from "@/components/sections/Methodology";
@@ -31,6 +32,7 @@ export default function Home() {
       {/* what the practice is → what that covers → how it runs → proof → the lead practice */}
       <Bento index={next()} />
       <ServiceCards index={next()} />
+      <Products index={next()} />
 
       <Methodology
         id="method"

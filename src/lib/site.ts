@@ -40,6 +40,15 @@ export const NAV: NavGroup[] = [
     ],
   },
   {
+    label: "Products",
+    href: "/products",
+    viewAll: "View all products",
+    items: [
+      { label: "Aethrex", href: "/products#aethrex", note: "Cybersecurity platform" },
+      { label: "Marketrex", href: "/products#marketrex", note: "Social media marketing automation" },
+    ],
+  },
+  {
     label: "What we think",
     href: "/insights",
     viewAll: "View all insights",
