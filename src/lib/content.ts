@@ -22,6 +22,15 @@ export const CONTACT = {
   responseTime: "within one business day",
 };
 
+/** Official company profiles. Also published as schema.org sameAs. */
+export const SOCIAL = [
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/cybaethrex-technology-66baa741b/",
+  },
+  { label: "Instagram", href: "https://www.instagram.com/cybaethrex_services/" },
+] as const;
+
 /**
  * Who stands behind the company. Published because platform business
  * verification (Meta and others) checks that the directors named on the
