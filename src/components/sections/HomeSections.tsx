@@ -323,7 +323,14 @@ export function Identity({ index }: { index: string }) {
 }
 
 /** Established positions. Assertions we will defend, not open questions. */
-export function Research({ index }: { index: string }) {
+export function Research({
+  index,
+  articles = true,
+}: {
+  index: string;
+  /** false on the Insights page, where the list would repeat the page */
+  articles?: boolean;
+}) {
   return (
     <Section id="research" index={index} label="Specialist depth" tone="raised">
       <Heading
@@ -351,6 +358,7 @@ export function Research({ index }: { index: string }) {
         ))}
       </RevealGroup>
 
+      {articles ? (
       <div className="mt-14 border-t border-line pt-10">
         <p className="eyebrow mb-6">Published analysis</p>
         {INSIGHTS.slice(0, 3).map((a, i) => (
@@ -367,6 +375,7 @@ export function Research({ index }: { index: string }) {
           <ArrowLink href="/insights">Read all analysis</ArrowLink>
         </Reveal>
       </div>
+      ) : null}
     </Section>
   );
 }

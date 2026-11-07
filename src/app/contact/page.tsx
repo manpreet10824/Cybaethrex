@@ -5,6 +5,7 @@ import { SectionHeading } from "@/components/ui/Layout";
 import { Reveal } from "@/components/ui/Reveal";
 import { COMPANY, CONTACT } from "@/lib/content";
 import { tel } from "@/lib/format";
+import { Faq } from "@/components/sections/Faq";
 
 export const metadata: Metadata = {
   title: "Contact · Cybaethrex",
@@ -119,6 +120,10 @@ export default function ContactPage() {
         <Reveal>
           <ContactForm />
         </Reveal>
+      </div>
+
+      <div className="mx-auto mt-24 w-full max-w-[1100px]">
+        <Faq index="→" />
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { EditorialRow, PageHero, Section, Heading } from "@/components/ui/Layout";
-import { CTA } from "@/components/sections/HomeSections";
+import { CTA, Research } from "@/components/sections/HomeSections";
 import { INSIGHTS } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -47,6 +47,8 @@ export default function InsightsPage() {
           ))}
         </div>
       </Section>
+
+      <Research index="02" articles={false} />
 
       <CTA
         title="Disagree with any of it?"

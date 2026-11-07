@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Heading, PageHero, Section, Stat } from "@/components/ui/Layout";
 import { Reveal, RevealGroup } from "@/components/ui/Reveal";
-import { CTA } from "@/components/sections/HomeSections";
+import { CTA, Credibility } from "@/components/sections/HomeSections";
 import { BRAND, CERTIFICATIONS, COMPANY, CONTACT, PROOF } from "@/lib/content";
 import { tel } from "@/lib/format";
 import { IDENTITY, PRACTICE } from "@/lib/site";
@@ -224,6 +224,8 @@ export default function AboutPage() {
           ))}
         </RevealGroup>
       </Section>
+
+      <Credibility index="07" />
 
       <CTA
         title="Want to know if we are a fit?"

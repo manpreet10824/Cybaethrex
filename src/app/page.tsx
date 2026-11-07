@@ -1,19 +1,9 @@
 import { HomeHero } from "@/components/sections/HomeHero";
-import {
-  Industries,
-  Work,
-  Research,
-  Credibility,
-  TrainingBridge,
-  CTA,
-} from "@/components/sections/HomeSections";
+import { Work, TrainingBridge, CTA } from "@/components/sections/HomeSections";
 import { ServiceCards } from "@/components/sections/ServiceCards";
-import { Pillars } from "@/components/sections/Pillars";
 import { Bento } from "@/components/sections/Bento";
 import { AISecurity } from "@/components/sections/AISecurity";
-import { AttackPath } from "@/components/sections/AttackPath";
 import { Methodology } from "@/components/sections/Methodology";
-import { Faq } from "@/components/sections/Faq";
 import { ENGAGEMENT } from "@/lib/content";
 
 /**
@@ -38,13 +28,9 @@ export default function Home() {
 
       <HomeHero />
 
-      {/* the practice at a glance, then who we are → what that covers → proof the method is real */}
+      {/* what the practice is → what that covers → how it runs → proof → the lead practice */}
       <Bento index={next()} />
-      <Pillars index={next()} />
       <ServiceCards index={next()} />
-
-      <AISecurity index={next()} />
-      <AttackPath index={next()} />
 
       <Methodology
         id="method"
@@ -55,11 +41,8 @@ export default function Home() {
         stages={ENGAGEMENT}
       />
 
-      <Industries index={next()} />
       <Work index={next()} />
-      <Research index={next()} />
-      <Credibility index={next()} />
-      <Faq index={next()} />
+      <AISecurity index={next()} />
 
       <TrainingBridge />
       <CTA />
