@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { ContactForm } from "./ContactForm";
 import { SectionHeading } from "@/components/ui/Layout";
 import { Reveal } from "@/components/ui/Reveal";
-import { CONTACT } from "@/lib/content";
+import { COMPANY, CONTACT } from "@/lib/content";
+import { tel } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Contact · Cybaethrex",
@@ -71,6 +72,36 @@ export default function ContactPage() {
                 {CONTACT.location}
               </p>
             </div>
+          </Reveal>
+
+          <Reveal>
+            <address className="glass flex flex-col gap-3 rounded-xl p-5 not-italic">
+              <p className="eyebrow">Company</p>
+              <p className="text-[13.5px] text-ink">{COMPANY.legalName}</p>
+              {COMPANY.registrationNumber ? (
+                <p className="text-[12.5px] text-muted">
+                  Registration no. {COMPANY.registrationNumber}
+                </p>
+              ) : null}
+              {COMPANY.registeredAddress ? (
+                <p className="text-[12.5px] text-muted">{COMPANY.registeredAddress}</p>
+              ) : null}
+              <ul className="flex flex-col gap-2 border-t border-line pt-3">
+                {COMPANY.directors.map((d) => (
+                  <li key={d.name} className="text-[13px]">
+                    <span className="text-ink">{d.name}</span>
+                    <span className="text-muted-dim"> · {d.role}</span>
+                    <br />
+                    <a
+                      href={tel(d.phone)}
+                      className="link-underline text-muted transition-colors duration-200 hover:text-signal"
+                    >
+                      {d.phone}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </address>
           </Reveal>
         </div>
 

@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
 import { Reveal, RevealGroup } from "@/components/ui/Reveal";
-import { BRAND, CONTACT } from "@/lib/content";
+import { BRAND, COMPANY, CONTACT } from "@/lib/content";
+import { tel } from "@/lib/format";
 import { Logo } from "@/components/ui/Logo";
 import { ConsentSettingsLink } from "@/components/layout/ConsentBanner";
 
@@ -80,7 +81,7 @@ export function Footer() {
               {CONTACT.phones.map((t) => (
                 <a
                   key={t}
-                  href={`tel:${t.replace(/\s/g, "")}`}
+                  href={tel(t)}
                   className="link-underline inline-flex items-center gap-2 text-[13px] text-muted transition-colors duration-200 hover:text-signal"
                 >
                   <Phone size={13} strokeWidth={1.6} aria-hidden />
@@ -88,6 +89,28 @@ export function Footer() {
                 </a>
               ))}
             </div>
+
+            <address className="mt-8 border-t border-line pt-6 text-[12.5px] not-italic leading-relaxed text-muted-dim">
+              <p className="eyebrow mb-3">Company</p>
+              <p className="text-muted">{COMPANY.legalName}</p>
+              {COMPANY.registrationNumber ? (
+                <p>Registration no. {COMPANY.registrationNumber}</p>
+              ) : null}
+              {COMPANY.registeredAddress ? <p>{COMPANY.registeredAddress}</p> : null}
+              <ul className="mt-3 flex flex-col gap-1.5">
+                {COMPANY.directors.map((d) => (
+                  <li key={d.name}>
+                    <span className="text-muted">{d.name}</span>, {d.role} ·{" "}
+                    <a
+                      href={tel(d.phone)}
+                      className="link-underline transition-colors duration-200 hover:text-signal"
+                    >
+                      {d.phone}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </address>
           </Reveal>
 
           <RevealGroup className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4" each={0.07}>
@@ -118,7 +141,7 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="mono text-[11px] tracking-[0.12em] text-muted-dim">
-            © {new Date().getFullYear()} CYBAETHREX · {CONTACT.location.toUpperCase()}
+            © {new Date().getFullYear()} {BRAND.legalName.toUpperCase()} · {CONTACT.location.toUpperCase()}
           </p>
           <p className="mono text-[11px] tracking-[0.12em] text-muted-dim">
             ASSESS · ADVISE · ARCHITECT · ASSURE

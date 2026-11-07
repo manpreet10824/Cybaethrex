@@ -12,6 +12,32 @@ import { Footer } from "@/components/layout/Footer";
 import { ConsentBanner } from "@/components/layout/ConsentBanner";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { SITE_URL } from "@/lib/seo";
+import { BRAND, COMPANY, CONTACT } from "@/lib/content";
+
+/**
+ * Organization record for search engines and platform verifiers. Static
+ * data from content.ts, serialised once at build time; CSP already permits
+ * inline scripts for Next's own hydration, so this adds no new allowance.
+ */
+const ORGANIZATION = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: BRAND.name,
+  legalName: COMPANY.legalName,
+  url: SITE_URL,
+  logo: `${SITE_URL}/cybaethrex-logo-dark.png`,
+  email: CONTACT.emails[0],
+  telephone: CONTACT.phones,
+  ...(COMPANY.registeredAddress
+    ? { address: { "@type": "PostalAddress", streetAddress: COMPANY.registeredAddress } }
+    : {}),
+  founder: COMPANY.directors.map((d) => ({
+    "@type": "Person",
+    name: d.name,
+    jobTitle: d.role,
+    telephone: d.phone,
+  })),
+};
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -108,6 +134,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${archivo.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-bg text-ink">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(ORGANIZATION).replace(/</g, "\\u003c"),
+          }}
+        />
         {/* resolves the theme before the first paint */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <ThemeProvider>

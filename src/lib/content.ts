@@ -7,6 +7,8 @@
 
 export const BRAND = {
   name: "Cybaethrex",
+  /** The registered company, as on the certificate of incorporation. */
+  legalName: "Cybaethrex Private Limited",
   /** Cyber + Aethics + Rex */
   etymology: ["Cyber", "Aethics", "Rex"],
   tagline: "Cybersecurity consulting",
@@ -18,6 +20,24 @@ export const CONTACT = {
   phones: ["+44 7874 042225", "+91 95821 11194"],
   location: "Global · remote-first",
   responseTime: "within one business day",
+};
+
+/**
+ * Who stands behind the company. Published because platform business
+ * verification (Meta and others) checks that the directors named on the
+ * incorporation documents appear on the website with a way to reach them.
+ * Optional fields render only when set, so nothing is ever shown blank.
+ */
+export const COMPANY = {
+  legalName: BRAND.legalName,
+  /** e.g. the CIN from the certificate of incorporation. Leave empty until confirmed. */
+  registrationNumber: "",
+  /** Registered office address, one string. Leave empty until confirmed. */
+  registeredAddress: "",
+  directors: [
+    { name: "Inmeet Kaur", role: "Director", phone: "+44 7874 042225" },
+    { name: "Sangeeta Sharma", role: "Director", phone: "+91 99581 30969" },
+  ],
 };
 
 export const CERTIFICATIONS = [

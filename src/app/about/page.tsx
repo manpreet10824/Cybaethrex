@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Heading, PageHero, Section, Stat } from "@/components/ui/Layout";
 import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 import { CTA } from "@/components/sections/HomeSections";
-import { BRAND, CERTIFICATIONS, PROOF } from "@/lib/content";
+import { BRAND, CERTIFICATIONS, COMPANY, CONTACT, PROOF } from "@/lib/content";
+import { tel } from "@/lib/format";
 import { IDENTITY, PRACTICE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -108,7 +109,62 @@ export default function AboutPage() {
         </RevealGroup>
       </Section>
 
-      <Section index="04" label="Principles">
+      <Section id="leadership" index="04" label="Leadership">
+        <Heading
+          title="Who is accountable."
+          lede={`${COMPANY.legalName} is run by its directors, who also lead the engagements. If you need to reach the people responsible for the company, these are they.`}
+          size="sm"
+        />
+        <RevealGroup as="ul" each={0.08} className="mt-10 grid gap-4 sm:grid-cols-2">
+          {COMPANY.directors.map((d) => (
+            <Reveal key={d.name} as="li" className="h-full">
+              <article className="glass flex h-full flex-col rounded-[20px] p-7">
+                <p className="eyebrow">{d.role}</p>
+                <h3 className="mt-4 text-[22px] tracking-[-0.02em]">{d.name}</h3>
+                <dl className="mt-6 flex flex-col gap-2 border-t border-line pt-5 text-[13.5px]">
+                  <div className="flex gap-3">
+                    <dt className="mono w-14 shrink-0 text-[10px] leading-6 tracking-[0.16em] text-muted-dim">
+                      PHONE
+                    </dt>
+                    <dd>
+                      <a
+                        href={tel(d.phone)}
+                        className="link-underline text-muted transition-colors duration-200 hover:text-signal"
+                      >
+                        {d.phone}
+                      </a>
+                    </dd>
+                  </div>
+                  <div className="flex gap-3">
+                    <dt className="mono w-14 shrink-0 text-[10px] leading-6 tracking-[0.16em] text-muted-dim">
+                      EMAIL
+                    </dt>
+                    <dd>
+                      <a
+                        href={`mailto:${CONTACT.emails[0]}`}
+                        className="link-underline text-muted transition-colors duration-200 hover:text-signal"
+                      >
+                        {CONTACT.emails[0]}
+                      </a>
+                    </dd>
+                  </div>
+                </dl>
+              </article>
+            </Reveal>
+          ))}
+        </RevealGroup>
+        {COMPANY.registrationNumber || COMPANY.registeredAddress ? (
+          <Reveal className="mt-6">
+            <p className="text-[12.5px] text-muted-dim">
+              {COMPANY.legalName}
+              {COMPANY.registrationNumber ? ` · Registration no. ${COMPANY.registrationNumber}` : ""}
+              {COMPANY.registeredAddress ? ` · ${COMPANY.registeredAddress}` : ""}
+            </p>
+          </Reveal>
+        ) : null}
+      </Section>
+
+      <Section index="05" label="Principles">
         <Heading title="Four rules we do not trade away." size="sm" />
         <RevealGroup as="ol" each={0.06} className="mt-10">
           {PRACTICE.principles.map((p, i) => (
@@ -124,7 +180,7 @@ export default function AboutPage() {
         </RevealGroup>
       </Section>
 
-      <Section index="05" label="Credentials">
+      <Section index="06" label="Credentials">
         <Heading
           title="Certified where it counts."
           lede="Certifications are a floor, not a differentiator: but for AI governance work in particular, they are what lets us sign the assessment."
