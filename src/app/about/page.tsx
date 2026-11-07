@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Heading, PageHero, Section, Stat } from "@/components/ui/Layout";
 import { Reveal, RevealGroup } from "@/components/ui/Reveal";
-import { CTA } from "@/components/sections/HomeSections";
+import { CTA, Credibility } from "@/components/sections/HomeSections";
 import { BRAND, CERTIFICATIONS, COMPANY, CONTACT, PROOF } from "@/lib/content";
 import { tel } from "@/lib/format";
 import { IDENTITY, PRACTICE } from "@/lib/site";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "About · Cybaethrex",
@@ -119,8 +120,20 @@ export default function AboutPage() {
           {COMPANY.directors.map((d) => (
             <Reveal key={d.name} as="li" className="h-full">
               <article className="glass flex h-full flex-col rounded-[20px] p-7">
-                <p className="eyebrow">{d.role}</p>
-                <h3 className="mt-4 text-[22px] tracking-[-0.02em]">{d.name}</h3>
+                <div className="flex items-center gap-5">
+                  <Image
+                    src={d.photo}
+                    alt={`Portrait of ${d.name}, ${d.role} of ${COMPANY.legalName}`}
+                    width={480}
+                    height={600}
+                    sizes="96px"
+                    className="h-[120px] w-24 shrink-0 rounded-[14px] border border-line object-cover"
+                  />
+                  <div>
+                    <p className="eyebrow">{d.role}</p>
+                    <h3 className="mt-3 text-[22px] tracking-[-0.02em]">{d.name}</h3>
+                  </div>
+                </div>
                 <dl className="mt-6 flex flex-col gap-2 border-t border-line pt-5 text-[13.5px]">
                   <div className="flex gap-3">
                     <dt className="mono w-14 shrink-0 text-[10px] leading-6 tracking-[0.16em] text-muted-dim">
@@ -211,6 +224,8 @@ export default function AboutPage() {
           ))}
         </RevealGroup>
       </Section>
+
+      <Credibility index="07" />
 
       <CTA
         title="Want to know if we are a fit?"

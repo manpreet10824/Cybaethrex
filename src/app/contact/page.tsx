@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ContactForm } from "./ContactForm";
 import { SectionHeading } from "@/components/ui/Layout";
 import { Reveal } from "@/components/ui/Reveal";
 import { COMPANY, CONTACT } from "@/lib/content";
 import { tel } from "@/lib/format";
+import { Faq } from "@/components/sections/Faq";
 
 export const metadata: Metadata = {
   title: "Contact · Cybaethrex",
@@ -88,16 +90,26 @@ export default function ContactPage() {
               ) : null}
               <ul className="flex flex-col gap-2 border-t border-line pt-3">
                 {COMPANY.directors.map((d) => (
-                  <li key={d.name} className="text-[13px]">
-                    <span className="text-ink">{d.name}</span>
-                    <span className="text-muted-dim"> · {d.role}</span>
-                    <br />
-                    <a
-                      href={tel(d.phone)}
-                      className="link-underline text-muted transition-colors duration-200 hover:text-signal"
-                    >
-                      {d.phone}
-                    </a>
+                  <li key={d.name} className="flex items-center gap-3 text-[13px]">
+                    <Image
+                      src={d.photo}
+                      alt={`Portrait of ${d.name}`}
+                      width={480}
+                      height={600}
+                      sizes="40px"
+                      className="h-10 w-10 shrink-0 rounded-full border border-line object-cover object-top"
+                    />
+                    <div>
+                      <span className="text-ink">{d.name}</span>
+                      <span className="text-muted-dim"> · {d.role}</span>
+                      <br />
+                      <a
+                        href={tel(d.phone)}
+                        className="link-underline text-muted transition-colors duration-200 hover:text-signal"
+                      >
+                        {d.phone}
+                      </a>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -108,6 +120,10 @@ export default function ContactPage() {
         <Reveal>
           <ContactForm />
         </Reveal>
+      </div>
+
+      <div className="mx-auto mt-24 w-full max-w-[1100px]">
+        <Faq index="→" />
       </div>
     </div>
   );

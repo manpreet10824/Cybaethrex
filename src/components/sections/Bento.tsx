@@ -60,7 +60,7 @@ export function Bento({ index }: { index: string }) {
             </Body>
           </Tile>
 
-          <Tile span="sm:col-span-2 lg:col-span-4" href="/#attack-path">
+          <Tile span="sm:col-span-2 lg:col-span-4" href="/services#attack-path">
             <Key>Attack path · how findings are delivered</Key>
             <h3 className="mt-3 text-[20px] tracking-[-0.02em]">
               A finding is a fact. A path is a business risk.

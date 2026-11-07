@@ -12,7 +12,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ConsentBanner } from "@/components/layout/ConsentBanner";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { SITE_URL } from "@/lib/seo";
-import { BRAND, COMPANY, CONTACT } from "@/lib/content";
+import { BRAND, COMPANY, CONTACT, SOCIAL } from "@/lib/content";
 
 /**
  * Organization record for search engines and platform verifiers. Static
@@ -31,11 +31,13 @@ const ORGANIZATION = {
   ...(COMPANY.registeredAddress
     ? { address: { "@type": "PostalAddress", streetAddress: COMPANY.registeredAddress } }
     : {}),
+  sameAs: SOCIAL.map((s) => s.href),
   founder: COMPANY.directors.map((d) => ({
     "@type": "Person",
     name: d.name,
     jobTitle: d.role,
     telephone: d.phone,
+    image: `${SITE_URL}${d.photo}`,
   })),
 };
 

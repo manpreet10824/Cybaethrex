@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
 import { Reveal, RevealGroup } from "@/components/ui/Reveal";
-import { BRAND, COMPANY, CONTACT } from "@/lib/content";
+import { BRAND, COMPANY, CONTACT, SOCIAL } from "@/lib/content";
 import { tel } from "@/lib/format";
 import { Logo } from "@/components/ui/Logo";
 import { ConsentSettingsLink } from "@/components/layout/ConsentBanner";
@@ -90,6 +90,22 @@ export function Footer() {
               ))}
             </div>
 
+            <ul className="mt-5 flex gap-2.5" aria-label="Cybaethrex on social media">
+              {SOCIAL.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Cybaethrex on ${s.label} (opens in a new tab)`}
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition-colors duration-200 hover:border-signal hover:text-signal"
+                  >
+                    <SocialIcon name={s.label} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+
             <address className="mt-8 border-t border-line pt-6 text-[12.5px] not-italic leading-relaxed text-muted-dim">
               <p className="eyebrow mb-3">Company</p>
               <p className="text-muted">{COMPANY.legalName}</p>
@@ -149,5 +165,31 @@ export function Footer() {
         </div>
       </div>
     </footer>
+  );
+}
+
+/** Brand marks drawn inline: lucide no longer ships brand icons. */
+function SocialIcon({ name }: { name: "LinkedIn" | "Instagram" }) {
+  if (name === "LinkedIn") {
+    return (
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.5 4.77 5.76v5.69h-4v-5.04c0-1.2-.02-2.75-1.7-2.75-1.7 0-1.95 1.3-1.95 2.66v5.13h-4v-11Z" />
+      </svg>
+    );
+  }
+  return (
+    <svg
+      width="15"
+      height="15"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      aria-hidden="true"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
   );
 }

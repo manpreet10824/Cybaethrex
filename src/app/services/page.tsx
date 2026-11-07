@@ -10,6 +10,7 @@ import {
 import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 import { CTA } from "@/components/sections/HomeSections";
 import { UnifiedWheel } from "@/components/sections/UnifiedWheel";
+import { AttackPath } from "@/components/sections/AttackPath";
 import {
   FAMILY_NOTE,
   FAMILY_ORDER,
@@ -148,6 +149,8 @@ export default function ServicesPage() {
           <ArrowLink href="/contact">Talk through a scope</ArrowLink>
         </Reveal>
       </Section>
+
+      <AttackPath index="08" />
 
       <Container className="pb-4">
         <div className="h-px w-full bg-line" />
