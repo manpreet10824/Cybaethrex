@@ -24,6 +24,7 @@ const COLUMNS = [
     title: "Firm",
     links: [
       ["About", "/about"],
+      ["Products", "/products"],
       ["Industries", "/industries"],
       ["Insights", "/insights"],
       ["How we engage", "/services#engage"],
