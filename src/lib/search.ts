@@ -30,9 +30,9 @@ export type SearchEntry = {
 
 const PAGES: SearchEntry[] = [
   { id: "p-services", group: "Pages", title: "Services", sub: "Ten practices in full", href: "/services", terms: "what we do capabilities offerings" },
-  { id: "p-products", group: "Pages", title: "Products", sub: "Aethrex and Marketrex", href: "/products", terms: "platform software tool saas" },
-  { id: "p-aethrex", group: "Pages", title: "Aethrex", sub: "Cybersecurity platform", href: "/products#aethrex", terms: "product platform scanner vulnerability scanning network endpoint sast dast rasp appsec llm mcp agent guardrail cloud posture cspm" },
-  { id: "p-marketrex", group: "Pages", title: "Marketrex", sub: "Social media marketing automation", href: "/products#marketrex", terms: "product marketing social media content posting automation promotion" },
+  { id: "p-products", group: "Pages", title: "Products", sub: "Aethrex and MarkeTrex", href: "/products", terms: "platform software tool saas" },
+  { id: "p-aethrex", group: "Pages", title: "Aethrex", sub: "Unified security & AI security platform", href: "/products/aethrex", terms: "product platform exposure attack surface vulnerability kev epss network scanner attack path appsec sast sca sbom secrets dast iast rasp security gate siem detection threat intelligence edr xdr cloud cspm ciem ai security guardrails red teaming ai-bom dlp mcp governance compliance nist iso 27001 42001 eu ai act gdpr owasp llm" },
+  { id: "p-marketrex", group: "Pages", title: "MarkeTrex", sub: "AI social media marketing", href: "/products/marketrex", terms: "marketrex product marketing social media content posts creatives approval facebook instagram tiktok linkedin agency brands" },
   { id: "p-industries", group: "Pages", title: "Industries", sub: "Where the work concentrates", href: "/industries", terms: "sectors verticals fintech healthcare saas" },
   { id: "p-insights", group: "Pages", title: "Insights", sub: "What we think", href: "/insights", terms: "articles writing blog research" },
   { id: "p-about", group: "Pages", title: "About", sub: "Who we are, and how we work", href: "/about", terms: "company practice team" },

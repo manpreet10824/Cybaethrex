@@ -5,14 +5,24 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ArrowLink, Heading, Section } from "@/components/ui/Layout";
 import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 import { useCursorLight } from "@/lib/hooks";
-import { PRODUCTS, type Product } from "@/lib/products";
+import { PRODUCTS, type Item, type Product } from "@/lib/products";
 
-/** Card link: internal routes use Link, external sites open in a new tab. */
-function ProductCta({ p, className = "" }: { p: Product; className?: string }) {
-  const Icon = p.cta.external ? ArrowUpRight : ArrowRight;
+type Cta = { label: string; href: string; external?: boolean };
+
+/** Internal routes use Link; external sites open in a new tab. */
+export function ProductCta({
+  cta,
+  tone = "signal",
+  className = "",
+}: {
+  cta: Cta;
+  tone?: "signal" | "muted";
+  className?: string;
+}) {
+  const Icon = cta.external ? ArrowUpRight : ArrowRight;
   const inner = (
     <>
-      {p.cta.label}
+      {cta.label}
       <Icon
         size={14}
         strokeWidth={2}
@@ -21,23 +31,28 @@ function ProductCta({ p, className = "" }: { p: Product; className?: string }) {
       />
     </>
   );
-  const cls = `group/cta inline-flex items-center gap-1.5 text-[13px] font-medium text-signal ${className}`;
+  const cls = `group/cta inline-flex items-center gap-1.5 text-[13px] font-medium transition-colors duration-200 ${
+    tone === "signal" ? "text-signal" : "text-muted hover:text-signal"
+  } ${className}`;
 
-  return p.cta.external ? (
-    <a href={p.cta.href} target="_blank" rel="noopener noreferrer" className={cls}>
+  return cta.external ? (
+    <a href={cta.href} target="_blank" rel="noopener noreferrer" className={cls}>
       {inner}
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
   ) : (
-    <Link href={p.cta.href} className={cls}>
+    <Link href={cta.href} className={cls}>
       {inner}
     </Link>
   );
 }
 
-function ProductCard({ p }: { p: Product }) {
+function Dot() {
+  return <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-signal" aria-hidden />;
+}
+
+export function ProductCard({ p }: { p: Product }) {
   const { ref, onPointerMove } = useCursorLight<HTMLElement>();
-  const points = p.modules ? p.modules.map((m) => m.name) : (p.highlights ?? []);
 
   return (
     <Reveal className="h-full">
@@ -61,22 +76,17 @@ function ProductCard({ p }: { p: Product }) {
           </p>
 
           <ul className="mt-6 flex flex-1 flex-col gap-2.5 border-t border-line pt-5">
-            {points.map((s) => (
+            {p.points.map((s) => (
               <li key={s} className="flex items-start gap-3 text-[13px] text-muted">
-                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-signal" aria-hidden />
+                <Dot />
                 {s}
               </li>
             ))}
           </ul>
 
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
-            <ProductCta p={p} />
-            <Link
-              href={`/products#${p.id}`}
-              className="text-[12.5px] text-muted transition-colors duration-200 hover:text-signal"
-            >
-              Details<span className="sr-only"> about {p.name}</span>
-            </Link>
+            <ProductCta cta={{ label: `Explore ${p.name}`, href: p.href }} />
+            <ProductCta cta={p.cta} tone="muted" />
           </div>
         </article>
       </div>
@@ -84,13 +94,13 @@ function ProductCard({ p }: { p: Product }) {
   );
 }
 
-/** Homepage block: the two products, linking through to /products. */
+/** Homepage block: the two products, linking through to their pages. */
 export function Products({ index }: { index: string }) {
   return (
     <Section id="products" index={index} label="Products">
       <Heading
         title="Products we build and run."
-        lede="Alongside the consulting practice, we build our own software: a security platform for scanning and testing, and a tool that automates social media marketing."
+        lede="Alongside the consulting practice, we build our own software: Aethrex, a unified security and AI security platform, and MarkeTrex, an AI marketing agent for social media that keeps your team in control."
       />
 
       <RevealGroup as="div" each={0.08} className="mt-12 grid gap-5 lg:grid-cols-2">
@@ -106,4 +116,87 @@ export function Products({ index }: { index: string }) {
   );
 }
 
-export { ProductCta };
+/** Numbered grid of name/body items, used across the product pages. */
+export function ItemGrid({
+  items,
+  cols = 2,
+  numbered = true,
+}: {
+  items: Item[];
+  cols?: 2 | 3 | 4;
+  numbered?: boolean;
+}) {
+  const grid =
+    cols === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : cols === 3 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2";
+  return (
+    <RevealGroup as="div" each={0.06} className={`mt-12 grid gap-4 ${grid}`}>
+      {items.map((it, i) => (
+        <Reveal key={it.name} className="h-full">
+          <article className="glass svc-card flex h-full flex-col rounded-[20px] p-6">
+            {numbered ? (
+              <span className="mono text-[11px] tracking-[0.2em] text-signal">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+            ) : null}
+            <h3 className={`${numbered ? "mt-4" : ""} text-[16.5px] font-semibold tracking-tight text-ink`}>
+              {it.name}
+            </h3>
+            <p className="mt-2.5 text-[13.5px] leading-relaxed text-muted">{it.body}</p>
+          </article>
+        </Reveal>
+      ))}
+    </RevealGroup>
+  );
+}
+
+/** A plain list of capability rows inside one glass panel. */
+export function CapabilityList({ items }: { items: Item[] }) {
+  return (
+    <RevealGroup
+      as="ul"
+      each={0.03}
+      className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2"
+    >
+      {items.map((it) => (
+        <Reveal key={it.name} as="li" className="bg-bg sm:odd:last:col-span-2">
+          <div className="flex h-full items-start gap-3 bg-surface/60 px-5 py-4">
+            <Dot />
+            <div>
+              <p className="text-[14px] font-medium text-ink">{it.name}</p>
+              <p className="mt-1 text-[13px] leading-relaxed text-muted">{it.body}</p>
+            </div>
+          </div>
+        </Reveal>
+      ))}
+    </RevealGroup>
+  );
+}
+
+/** Closing block on each product page: demo request plus any secondary link. */
+export function ProductClose({
+  title,
+  lede,
+  ctas,
+}: {
+  title: string;
+  lede: string;
+  ctas: Cta[];
+}) {
+  return (
+    <Reveal>
+      <div className="grad-frame">
+        <div className="flex flex-col gap-6 p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-xl">
+            <h2 className="text-[clamp(1.5rem,2.6vw,2rem)] leading-tight tracking-tight">{title}</h2>
+            <p className="mt-3 text-[14.5px] leading-relaxed text-muted">{lede}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            {ctas.map((c, i) => (
+              <ProductCta key={c.href} cta={c} tone={i === 0 ? "signal" : "muted"} className={i === 0 ? "text-[14px]" : ""} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </Reveal>
+  );
+}

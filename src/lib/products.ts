@@ -1,100 +1,255 @@
 /**
  * Products built by Cybaethrex.
  *
- * Copy is limited to what each product actually does. No metrics, customer
- * names or integrations are claimed here; add them only once they can be
- * defended.
+ * Every claim here comes from the product's own sales deck. Roadmap items are
+ * marked as roadmap. No pricing, customer names or metrics are published;
+ * add them only once they are confirmed for the website.
  */
 
-export type ProductModule = {
+export type Item = { name: string; body: string };
+
+export type Pillar = {
   id: string;
+  n: string;
+  stage: string;
   name: string;
-  summary: string;
-  capabilities: string[];
+  promise: string;
+  capabilities: Item[];
+  roadmap?: string;
+  outcome?: string;
 };
 
 export type Product = {
   id: string;
   name: string;
   category: string;
+  /** short line for cards and nav */
   tagline: string;
   description: string;
-  /** external site, when the product has one */
-  url?: string;
+  href: string;
+  /** primary call to action */
   cta: { label: string; href: string; external?: boolean };
-  modules?: ProductModule[];
-  highlights?: string[];
+  /** what the card lists */
+  points: string[];
 };
+
+/* ------------------------------------------------------------------ Aethrex */
 
 export const AETHREX: Product = {
   id: "aethrex",
   name: "Aethrex",
-  category: "Cybersecurity platform",
-  tagline: "One platform for scanning and testing your network, applications, AI systems and cloud.",
+  category: "Unified security & AI security platform",
+  tagline: "See everything. Secure everything. Prove it.",
   description:
-    "Aethrex brings vulnerability scanning and security testing into a single platform. Four modules cover the infrastructure you run, the applications you ship, the AI systems you deploy and the cloud they live in.",
+    "One platform across the full security lifecycle: exposure, application, detection, endpoint, cloud, AI and governance, for the team defending a modern, AI-driven enterprise.",
+  href: "/products/aethrex",
   cta: { label: "Request an Aethrex demo", href: "/contact" },
-  modules: [
-    {
-      id: "aethrex-network",
-      name: "Network & Endpoint Security",
-      summary: "Find vulnerabilities across your network and the endpoints connected to it.",
-      capabilities: [
-        "Network vulnerability scanning",
-        "Endpoint scanning",
-      ],
-    },
-    {
-      id: "aethrex-appsec",
-      name: "Application Security",
-      summary: "Scan and test applications from source code through to runtime.",
-      capabilities: [
-        "SAST: static application security testing",
-        "DAST: dynamic application security testing",
-        "RASP: runtime application self-protection",
-      ],
-    },
-    {
-      id: "aethrex-ai",
-      name: "AI Security",
-      summary: "Scan and test the AI systems you build and deploy, not just the model.",
-      capabilities: [
-        "LLM security testing",
-        "MCP security scanning and testing",
-        "AI agent security scanning and testing",
-        "Guardrail security scanning and testing",
-      ],
-    },
-    {
-      id: "aethrex-cloud",
-      name: "Cloud Security",
-      summary: "Scan your cloud environments and keep their security posture in check.",
-      capabilities: [
-        "Cloud security scanning",
-        "Cloud security posture management",
-        "Cloud vulnerability scanning",
-      ],
-    },
+  points: [
+    "Exposure management",
+    "Application security",
+    "Detection & response",
+    "Endpoint & cloud",
+    "AI security",
+    "Governance & compliance",
   ],
 };
 
+export const AETHREX_PROBLEMS: Item[] = [
+  {
+    name: "Tool sprawl and cost",
+    body: "Separate products for vulnerabilities, cloud, endpoint, AppSec and SIEM, each with its own console, licence and integration tax.",
+  },
+  {
+    name: "Blind spots between tools",
+    body: "Risk lives in the gaps. An exposed host with a known-exploited CVE on a crown-jewel path is nobody's single alert.",
+  },
+  {
+    name: "Compliance is a fire drill",
+    body: "Evidence is gathered by hand at audit time instead of being monitored continuously.",
+  },
+  {
+    name: "AI outran security",
+    body: "Teams adopt GenAI and agents faster than anyone can inventory, govern or test them.",
+  },
+];
+
+export const AETHREX_STAGES: Item[] = [
+  { name: "See", body: "Complete visibility of every asset, exposure and connector: internal, external and AI." },
+  { name: "Assess", body: "Prioritise by real risk: exploitability, exposure and attack paths." },
+  { name: "Protect", body: "Detect, respond and guard apps, endpoints, cloud and AI at runtime." },
+  { name: "Govern", body: "Prove compliance continuously, with evidence and a full audit trail." },
+];
+
+export const AETHREX_PILLARS: Pillar[] = [
+  {
+    id: "exposure-management",
+    n: "01",
+    stage: "See & assess",
+    name: "Exposure Management",
+    promise: "Know every asset and exposure, then fix what an attacker would actually reach first.",
+    capabilities: [
+      { name: "Attack Surface Management", body: "Asset inventory, ownership and criticality correlated across sources." },
+      { name: "External Attack Surface", body: "Outside-in discovery of internet-facing hosts and exposed services." },
+      { name: "Vulnerability Management", body: "Findings prioritised with KEV and EPSS, not severity alone." },
+      { name: "Network Scanner", body: "Authorised discovery and service fingerprinting across your ranges." },
+      { name: "Attack Path Analysis", body: "How an exposed weakness could chain to a crown-jewel asset." },
+    ],
+    roadmap: "Deep security assessment and authorised penetration testing.",
+  },
+  {
+    id: "application-security",
+    n: "02",
+    stage: "Protect the SDLC",
+    name: "Application Security",
+    promise: "Find and gate code, dependency, secret and runtime risk before release, and block what fails policy.",
+    capabilities: [
+      { name: "Application Scan", body: "SAST, SCA and secrets detection in one run." },
+      { name: "SAST", body: "Static analysis of source code." },
+      { name: "SCA + SBOM", body: "Dependency risk, with a CycloneDX SBOM." },
+      { name: "Secrets", body: "Credentials found in code, and redacted." },
+      { name: "DAST", body: "Active, scope-bound web testing." },
+      { name: "IAST", body: "Interactive runtime findings." },
+      { name: "RASP", body: "Inline blocking of SQL injection, XSS and other injection attacks." },
+      { name: "Security Gate", body: "Pass, fail or block a release automatically against your compliance criteria." },
+    ],
+  },
+  {
+    id: "detection-response",
+    n: "03",
+    stage: "Detect & respond",
+    name: "Detection & Response",
+    promise: "Turn raw telemetry into prioritised, intelligence-enriched alerts your analysts can act on.",
+    capabilities: [
+      { name: "SIEM", body: "Security event logging and fast search across your environment." },
+      { name: "Detection & Correlation", body: "Rule-based detections and alert correlation across signals." },
+      { name: "Threat Intelligence", body: "IOC matching against your events, plus KEV and EPSS enrichment." },
+    ],
+    roadmap: "Incident response and SOAR orchestration, extending the same event and detection model into guided response.",
+    outcome: "Faster mean time to detect, with alerts already enriched by exploit and threat context.",
+  },
+  {
+    id: "endpoint-cloud",
+    n: "04",
+    stage: "Protect",
+    name: "Endpoint & Cloud",
+    promise: "Protect the two surfaces where most breaches land: devices and cloud accounts.",
+    capabilities: [
+      { name: "EDR / XDR", body: "Device inventory, detections and human-approved response actions. Contain a host without guesswork." },
+      { name: "Cloud: CSPM / CIEM", body: "Connected cloud accounts and posture findings, with misconfigurations mapped to CIS controls." },
+    ],
+    outcome: "Fewer exploitable gaps on endpoints and in the cloud, with response that a human authorises.",
+  },
+  {
+    id: "ai-security",
+    n: "05",
+    stage: "The differentiator",
+    name: "AI Security",
+    promise: "Securing the AI your organisation uses and builds, not just using AI to do security.",
+    capabilities: [
+      { name: "AI Inventory · AI-BOM", body: "Every GenAI app, agent, model and dataset in use." },
+      { name: "Runtime Guardrails", body: "Inline prompt and response inspection and policy." },
+      { name: "AI Red Teaming", body: "Adversarial tests for jailbreak and exfiltration." },
+      { name: "AI Governance", body: "Posture against OWASP LLM Top 10, NIST AI RMF and the EU AI Act." },
+      { name: "GenAI DLP", body: "Allow, block or redact by app, user and data type." },
+      { name: "MCP Server Security", body: "Govern the connectors your agents can act through." },
+      { name: "AI Security Bot", body: "Evidence-grounded investigation over your data." },
+    ],
+    outcome: "Seven modules, each separately licensed. Most incumbents secure the network and the endpoint; few secure the agent, the prompt and the connector.",
+  },
+  {
+    id: "govern-prove",
+    n: "06",
+    stage: "Govern & prove",
+    name: "Governance & Compliance",
+    promise: "Enforce AI security policies, stay compliant, and demonstrate continuous risk reduction with auditable evidence.",
+    capabilities: [
+      { name: "Continuous control monitoring", body: "Posture is evaluated automatically from live signals, not a once-a-year questionnaire." },
+      { name: "Evidence on tap", body: "Every control links to the finding, scan or event that proves it, exportable for auditors." },
+      { name: "Configuration assessment", body: "Misconfigurations mapped straight to CIS, ISO and NIST controls." },
+    ],
+    outcome: "Shorten audits from a scramble to an export, and cover AI obligations most tools ignore.",
+  },
+];
+
+export const AETHREX_FRAMEWORKS = {
+  security: ["NIST CSF", "ISO/IEC 27001", "CIS Controls"],
+  aiData: ["NIST AI RMF", "ISO/IEC 42001", "EU AI Act", "GDPR", "OWASP LLM Top 10"],
+};
+
+export const AETHREX_AI_COVERAGE = {
+  environments: ["PaaS", "SaaS", "Homegrown custom apps", "Workstations"],
+  outcomes: [
+    { name: "Visibility", body: "End-to-end visibility into your AI ecosystem, including MCPs, models, agents and skills." },
+    { name: "Risk", body: "Hidden AI risks, toxic combinations and attack paths, found before they can be exploited." },
+    { name: "Runtime", body: "Continuous threat detection and rapid response across your AI workloads." },
+  ] as Item[],
+};
+
+export const AETHREX_TRUST: Item[] = [
+  { name: "Hard tenant isolation", body: "Row-level security enforced in the database, so one platform safely serves many teams or clients. MSSP-ready." },
+  { name: "Deny-by-default access", body: "Granular, role-based permissions on every action, with SSO and MFA." },
+  { name: "Full audit trail", body: "Every sensitive action and scan is logged with actor, target and time." },
+  { name: "Authorised and non-destructive", body: "Scanning runs only in explicit scope, rate-limited, with no autonomous exploitation. AI answers are grounded in your evidence." },
+];
+
+export const AETHREX_VALUE: Item[] = [
+  { name: "Consolidate tools", body: "Replace several point products with one platform: lower licensing, integration and training cost." },
+  { name: "Act faster", body: "Risk ranked by real exploitability and attack paths means the right fix first, and lower MTTD and MTTR." },
+  { name: "Close the AI gap", body: "Govern GenAI, agents and connectors before an incident: coverage most incumbents don't offer." },
+  { name: "Stay audit-ready", body: "Continuous control monitoring and exportable evidence across security and AI frameworks." },
+  { name: "One pane of glass", body: "Findings correlate across pillars, so leadership sees one picture of risk, not ten dashboards." },
+  { name: "Grow at your pace", body: "Every module is separately licensed. Start where it hurts most, and expand." },
+];
+
+/* ---------------------------------------------------------------- MarkeTrex */
+
+export const MARKETREX_URL = "https://marketrex.cybaethrex.com/";
+
 export const MARKETREX: Product = {
   id: "marketrex",
-  name: "Marketrex",
-  category: "Social media marketing automation",
-  tagline: "Promote your business on social media without doing it all by hand.",
+  name: "MarkeTrex",
+  category: "AI social media marketing",
+  tagline: "AI marketing that stays under your control.",
   description:
-    "Marketrex helps businesses promote themselves on social media by automating the work: it creates the content and posts it for you, so your channels stay active while you run the business.",
-  url: "https://marketrex.cybaethrex.com/",
-  cta: {
-    label: "Visit Marketrex",
-    href: "https://marketrex.cybaethrex.com/",
-    external: true,
-  },
-  highlights: [
-    "Automated content creation for business promotion",
-    "Automated posting to social media",
+    "An AI marketing agent that drafts your social posts and creatives. Your team approves every post before it publishes to Facebook, Instagram, TikTok and LinkedIn.",
+  href: "/products/marketrex",
+  cta: { label: "Book a MarkeTrex demo", href: "/contact" },
+  points: [
+    "AI-drafted posts and creatives",
+    "Nothing goes live without approval",
+    "Facebook, Instagram, TikTok and LinkedIn",
+    "Approve from your phone",
+    "Multiple brands, each login sees only its own",
   ],
 };
+
+export const MARKETREX_CHANNELS = ["Facebook", "Instagram", "TikTok", "LinkedIn"];
+
+export const MARKETREX_PROBLEMS: Item[] = [
+  { name: "Too little capacity", body: "Teams need a steady stream of on-brand social content but lack the time and designers." },
+  { name: "Too little oversight", body: "Fully automated tools feel risky because nobody checks a post before it goes live." },
+];
+
+export const MARKETREX_STEPS: Item[] = [
+  { name: "Brand setup", body: "Set up each brand you manage." },
+  { name: "AI drafts", body: "The agent drafts posts and creatives." },
+  { name: "Approval", body: "The post waits in the portal or the phone app." },
+  { name: "Publish", body: "One tap publishes it." },
+];
+
+export const MARKETREX_FEATURES: Item[] = [
+  { name: "Human in the loop", body: "Nothing goes live without approval. Your team has the final say on every post." },
+  { name: "AI creatives", body: "The AI generates ready-to-review images for your brands, on enterprise-grade infrastructure. No designer needed." },
+  { name: "Reviewed with the post", body: "Creatives go through the same approval as the copy." },
+  { name: "One portal", body: "Sign in with your work email and password to see your brands and the posts waiting for approval." },
+  { name: "Approve on the go", body: "Install the portal on your phone, get a push notification when a post needs approval, and approve it in one tap." },
+  { name: "Multiple brands and teams", body: "Each customer login only sees its own brands, so agencies and multi-brand businesses can run everything in one platform." },
+];
+
+export const MARKETREX_AUDIENCES: Item[] = [
+  { name: "SMBs", body: "On-brand posts without needing more time or designers." },
+  { name: "Agencies", body: "Several clients' brands, with approval on every post." },
+  { name: "Franchise and multi-location brands", body: "On-brand content that's checked before it goes live." },
+];
 
 export const PRODUCTS: Product[] = [AETHREX, MARKETREX];
