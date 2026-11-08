@@ -4,7 +4,6 @@ import { ContactForm } from "./ContactForm";
 import { SectionHeading } from "@/components/ui/Layout";
 import { Reveal } from "@/components/ui/Reveal";
 import { COMPANY, CONTACT } from "@/lib/content";
-import { tel } from "@/lib/format";
 import { Faq } from "@/components/sections/Faq";
 
 export const metadata: Metadata = {
@@ -102,13 +101,6 @@ export default function ContactPage() {
                     <div>
                       <span className="text-ink">{d.name}</span>
                       <span className="text-muted-dim"> · {d.role}</span>
-                      <br />
-                      <a
-                        href={tel(d.phone)}
-                        className="link-underline text-muted transition-colors duration-200 hover:text-signal"
-                      >
-                        {d.phone}
-                      </a>
                     </div>
                   </li>
                 ))}

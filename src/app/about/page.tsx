@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { Heading, PageHero, Section, Stat } from "@/components/ui/Layout";
 import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 import { CTA, Credibility } from "@/components/sections/HomeSections";
-import { BRAND, CERTIFICATIONS, COMPANY, CONTACT, PROOF } from "@/lib/content";
-import { tel } from "@/lib/format";
+import { BRAND, CERTIFICATIONS, COMPANY, PROOF } from "@/lib/content";
 import { IDENTITY, PRACTICE } from "@/lib/site";
 import Image from "next/image";
 
@@ -112,8 +111,8 @@ export default function AboutPage() {
 
       <Section id="leadership" index="04" label="Leadership">
         <Heading
-          title="Who is accountable."
-          lede={`${COMPANY.legalName} is run by its directors, who also lead the engagements. If you need to reach the people responsible for the company, these are they.`}
+          title="Our leadership."
+          lede={`${COMPANY.legalName} is led by its two directors, who set the company's direction and oversee its consulting, training and product work.`}
           size="sm"
         />
         <RevealGroup as="ul" each={0.08} className="mt-10 grid gap-4 sm:grid-cols-2">
@@ -134,34 +133,9 @@ export default function AboutPage() {
                     <h3 className="mt-3 text-[22px] tracking-[-0.02em]">{d.name}</h3>
                   </div>
                 </div>
-                <dl className="mt-6 flex flex-col gap-2 border-t border-line pt-5 text-[13.5px]">
-                  <div className="flex gap-3">
-                    <dt className="mono w-14 shrink-0 text-[10px] leading-6 tracking-[0.16em] text-muted-dim">
-                      PHONE
-                    </dt>
-                    <dd>
-                      <a
-                        href={tel(d.phone)}
-                        className="link-underline text-muted transition-colors duration-200 hover:text-signal"
-                      >
-                        {d.phone}
-                      </a>
-                    </dd>
-                  </div>
-                  <div className="flex gap-3">
-                    <dt className="mono w-14 shrink-0 text-[10px] leading-6 tracking-[0.16em] text-muted-dim">
-                      EMAIL
-                    </dt>
-                    <dd>
-                      <a
-                        href={`mailto:${CONTACT.emails[0]}`}
-                        className="link-underline text-muted transition-colors duration-200 hover:text-signal"
-                      >
-                        {CONTACT.emails[0]}
-                      </a>
-                    </dd>
-                  </div>
-                </dl>
+                <p className="mt-6 border-t border-line pt-5 text-[13.5px] leading-relaxed text-muted">
+                  Director of {COMPANY.legalName}, part of the leadership team that sets the company&apos;s direction.
+                </p>
               </article>
             </Reveal>
           ))}
