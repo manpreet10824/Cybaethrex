@@ -34,7 +34,9 @@ export const SOCIAL = [
 /**
  * Who stands behind the company. Published because platform business
  * verification (Meta and others) checks that the directors named on the
- * incorporation documents appear on the website with a way to reach them.
+ * incorporation documents appear on the website. Directors' personal phone
+ * numbers and emails are deliberately not published; enquiries go through the
+ * company contact details.
  * Optional fields render only when set, so nothing is ever shown blank.
  */
 export const COMPANY = {
@@ -47,14 +49,12 @@ export const COMPANY = {
     {
       name: "Inmeet Kaur",
       role: "Director",
-      phone: "+44 7874 042225",
       /** 480x600 (4:5) WebP in public/. */
       photo: "/directors/inmeet-kaur.webp",
     },
     {
       name: "Sangeeta Sharma",
       role: "Director",
-      phone: "+91 99581 30969",
       photo: "/directors/sangeeta-sharma.webp",
     },
   ],

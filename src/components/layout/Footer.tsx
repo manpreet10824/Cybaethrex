@@ -117,13 +117,7 @@ export function Footer() {
               <ul className="mt-3 flex flex-col gap-1.5">
                 {COMPANY.directors.map((d) => (
                   <li key={d.name}>
-                    <span className="text-muted">{d.name}</span>, {d.role} ·{" "}
-                    <a
-                      href={tel(d.phone)}
-                      className="link-underline transition-colors duration-200 hover:text-signal"
-                    >
-                      {d.phone}
-                    </a>
+                    <span className="text-muted">{d.name}</span>, {d.role}
                   </li>
                 ))}
               </ul>

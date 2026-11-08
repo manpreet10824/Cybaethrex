@@ -36,7 +36,6 @@ const ORGANIZATION = {
     "@type": "Person",
     name: d.name,
     jobTitle: d.role,
-    telephone: d.phone,
     image: `${SITE_URL}${d.photo}`,
   })),
 };

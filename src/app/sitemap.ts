@@ -12,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "", priority: 1 },
     { path: "/services", priority: 0.9 },
     { path: "/products", priority: 0.9 },
+    { path: "/products/aethrex", priority: 0.9 },
+    { path: "/products/marketrex", priority: 0.9 },
     { path: "/industries", priority: 0.7 },
     { path: "/insights", priority: 0.7 },
     { path: "/about", priority: 0.6 },
