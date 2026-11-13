@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, pageMetadata, softwareSchema } from "@/lib/seo";
 import { Heading, PageHero, Section } from "@/components/ui/Layout";
 import { Reveal } from "@/components/ui/Reveal";
 import { ItemGrid, ProductClose } from "@/components/sections/Products";
@@ -12,15 +14,28 @@ import {
   MARKETREX_URL,
 } from "@/lib/products";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "MarkeTrex · AI Social Media Marketing · Cybaethrex",
   description:
     "MarkeTrex is an AI marketing agent that drafts social posts and creatives for your brands. Your team approves every post before it publishes to Facebook, Instagram, TikTok and LinkedIn.",
-};
+  path: "/products/marketrex",
+});
 
 export default function MarketrexPage() {
   return (
     <div className="relative">
+      <JsonLd
+        data={[
+          softwareSchema({
+            name: MARKETREX.name,
+            description: MARKETREX.description,
+            path: MARKETREX.href,
+            category: "BusinessApplication",
+            features: MARKETREX.points,
+          }),
+          breadcrumbSchema([{ name: "Products", path: "/products" }, { name: "MarkeTrex", path: "/products/marketrex" }]),
+        ]}
+      />
       <PageHero
         eyebrow="MarkeTrex · AI social media marketing"
         title={

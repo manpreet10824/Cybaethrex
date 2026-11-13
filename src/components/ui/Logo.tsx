@@ -9,11 +9,15 @@ import Image from "next/image";
  * only the AETH glyphs are recoloured. CSS picks the right one per theme, which
  * keeps the swap instant and avoids a flash on theme change.
  *
- * `sizes` tells next/image the rendered width, which never exceeds about
- * 130px: without it the optimizer serves the 1x/2x of the intrinsic 808px,
- * a 1920px-wide file for a 28px-tall logo. Ignored by the static export,
- * which serves the original file.
+ * width/height are the rendered size, not the 808x173 source. With a fixed
+ * size and no `sizes`, next/image emits a 1x/2x srcset (about 256 and 384px
+ * wide for a 36px-tall lockup) and its fallback `src` is the 2x file. With
+ * `sizes` it emitted every device width and made the fallback src the
+ * w=3840 variant. Ignored by the static export, which serves the original.
  */
+const LOCKUP_RATIO = 808 / 173;
+const MARK_RATIO = 274 / 173;
+
 export function Logo({
   className = "",
   height = 26,
@@ -31,9 +35,8 @@ export function Logo({
       <Image
         src="/cybaethrex-mark.png"
         alt="Cybaethrex"
-        width={274}
-        height={173}
-        sizes="64px"
+        width={Math.round(height * MARK_RATIO)}
+        height={height}
         priority={priority}
         className={className}
         style={{ height, width: "auto" }}
@@ -49,9 +52,8 @@ export function Logo({
       <Image
         src="/cybaethrex-logo-light.png"
         alt="Cybaethrex"
-        width={808}
-        height={173}
-        sizes="200px"
+        width={Math.round(height * LOCKUP_RATIO)}
+        height={height}
         priority={priority}
         className="logo-light absolute inset-0 h-full w-full object-contain"
       />
@@ -59,9 +61,8 @@ export function Logo({
         src="/cybaethrex-logo-dark.png"
         alt=""
         aria-hidden
-        width={808}
-        height={173}
-        sizes="200px"
+        width={Math.round(height * LOCKUP_RATIO)}
+        height={height}
         priority={priority}
         className="logo-dark absolute inset-0 h-full w-full object-contain"
       />

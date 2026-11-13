@@ -191,10 +191,20 @@ export const INDUSTRIES = [
   },
 ];
 
-/** The firm's stated positions. Opinions, argued, not news. */
+/**
+ * The firm's stated positions. Opinions, argued, not news.
+ *
+ * `published` and `updated` (YYYY-MM-DD) feed the Article schema and the
+ * sitemap's lastmod. Bump `updated` whenever the text of a piece changes.
+ * TODO(human): the dates below are when these pieces entered this repository
+ * (git history, 24 Oct 2026); replace with the original publication dates if
+ * they were published earlier.
+ */
 export const INSIGHTS = [
   {
     slug: "ai-is-an-architecture",
+    published: "2026-10-24",
+    updated: "2026-10-24",
     tag: "AI Security",
     title: "Your AI system is an architecture, not a model",
     dek: "Most AI security effort is aimed at the model. Almost every real failure we see happens somewhere else in the chain.",
@@ -208,6 +218,8 @@ export const INSIGHTS = [
   },
   {
     slug: "findings-are-not-risk",
+    published: "2026-10-24",
+    updated: "2026-10-24",
     tag: "Assurance",
     title: "A finding is not a risk",
     dek: "Severity labels describe a vulnerability. They say almost nothing about what it would cost you.",
@@ -221,6 +233,8 @@ export const INSIGHTS = [
   },
   {
     slug: "security-in-the-flow",
+    published: "2026-10-24",
+    updated: "2026-10-24",
     tag: "Engineering",
     title: "Security that lives outside the flow gets routed around",
     dek: "If the secure path is slower than the insecure one, engineers will find the insecure one. Every time.",
@@ -234,6 +248,8 @@ export const INSIGHTS = [
   },
   {
     slug: "buying-security-testing",
+    published: "2026-10-24",
+    updated: "2026-10-24",
     tag: "Advisory",
     title: "How to buy security testing without wasting the budget",
     dek: "The scoping conversation determines the value of the engagement more than the testing does.",

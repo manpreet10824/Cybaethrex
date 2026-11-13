@@ -11,34 +11,13 @@ import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 import { ConsentBanner } from "@/components/layout/ConsentBanner";
 import { PageTransition } from "@/components/layout/PageTransition";
-import { SITE_URL } from "@/lib/seo";
-import { BRAND, COMPANY, CONTACT, SOCIAL } from "@/lib/content";
-
-/**
- * Organization record for search engines and platform verifiers. Static
- * data from content.ts, serialised once at build time; CSP already permits
- * inline scripts for Next's own hydration, so this adds no new allowance.
- */
-const ORGANIZATION = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: BRAND.name,
-  legalName: COMPANY.legalName,
-  url: SITE_URL,
-  logo: `${SITE_URL}/cybaethrex-logo-dark.png`,
-  email: CONTACT.emails[0],
-  telephone: CONTACT.phones,
-  ...(COMPANY.registeredAddress
-    ? { address: { "@type": "PostalAddress", streetAddress: COMPANY.registeredAddress } }
-    : {}),
-  sameAs: SOCIAL.map((s) => s.href),
-  founder: COMPANY.directors.map((d) => ({
-    "@type": "Person",
-    name: d.name,
-    jobTitle: d.role,
-    image: `${SITE_URL}${d.photo}`,
-  })),
-};
+import {
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  OG_IMAGE,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -65,51 +44,28 @@ const archivo = Archivo({
   display: "swap",
 });
 
-const TITLE = "Cybaethrex · Cybersecurity Consulting, AI Risk & GRC";
-const DESCRIPTION =
-  "Cybaethrex helps organizations identify, manage and reduce security risk across AI, applications, cloud, infrastructure and enterprise technology.";
-
+/**
+ * Site-wide defaults only. Canonical, og:url, og:title and og:description are
+ * deliberately absent: every page sets its own through pageMetadata() in
+ * src/lib/seo.ts, so no page can inherit the homepage's URL or copy.
+ */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: TITLE,
+    default: HOME_TITLE,
     // Page-level titles already carry the brand, so they pass through as-is.
     template: "%s",
   },
-  description: DESCRIPTION,
-  applicationName: "Cybaethrex",
-  keywords: [
-    "cybersecurity consulting",
-    "AI security",
-    "AI risk management",
-    "penetration testing",
-    "VAPT",
-    "red teaming",
-    "ISO 27001",
-    "NIST CSF",
-    "security engineering",
-  ],
-  alternates: { canonical: "/" },
+  description: HOME_DESCRIPTION,
+  applicationName: SITE_NAME,
   openGraph: {
     type: "website",
-    siteName: "Cybaethrex",
-    title: TITLE,
-    description: DESCRIPTION,
-    url: SITE_URL,
-    images: [
-      {
-        url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: "Cybaethrex, cybersecurity consulting for a changing technology landscape",
-      },
-    ],
+    siteName: SITE_NAME,
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["/og.png"],
+    images: [OG_IMAGE.url],
   },
   robots: {
     index: true,
@@ -135,12 +91,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${archivo.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-bg text-ink">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(ORGANIZATION).replace(/</g, "\\u003c"),
-          }}
-        />
         {/* resolves the theme before the first paint */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <ThemeProvider>

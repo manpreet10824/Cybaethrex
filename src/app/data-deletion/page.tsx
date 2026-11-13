@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Heading, PageHero, Section } from "@/components/ui/Layout";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTA } from "@/components/sections/HomeSections";
 import { CONTACT } from "@/lib/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Data deletion · Cybaethrex",
   description:
     "How to remove Cybaethrex Publisher's access to your Facebook, Instagram, Google or TikTok account and have the data we hold about you deleted.",
-};
+  path: "/data-deletion",
+});
 
 const REMOVE = [
   {
@@ -40,6 +43,7 @@ const email = CONTACT.emails[0];
 export default function DataDeletionPage() {
   return (
     <div className="relative">
+      <JsonLd data={breadcrumbSchema([{ name: "Data deletion", path: "/data-deletion" }])} />
       <PageHero
         eyebrow="Data deletion"
         title={

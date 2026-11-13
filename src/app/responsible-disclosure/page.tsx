@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { Heading, PageHero, Section } from "@/components/ui/Layout";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTA } from "@/components/sections/HomeSections";
 import { CONTACT } from "@/lib/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Responsible disclosure · Cybaethrex",
   description:
     "How to report a security issue in Cybaethrex systems, what we commit to in return, and the safe harbour that applies to good-faith research.",
-};
+  path: "/responsible-disclosure",
+});
 
 const COMMITMENTS = [
   {
@@ -46,6 +49,7 @@ const OUT_OF_SCOPE = [
 export default function ResponsibleDisclosurePage() {
   return (
     <div className="relative">
+      <JsonLd data={breadcrumbSchema([{ name: "Responsible disclosure", path: "/responsible-disclosure" }])} />
       <PageHero
         eyebrow="Responsible disclosure"
         title={

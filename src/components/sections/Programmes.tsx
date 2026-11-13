@@ -96,7 +96,12 @@ function Card({
       </div>
 
       <h3 className="relative mt-5 text-[22px] font-medium leading-tight tracking-tight">
-        {p.name}
+        <Link
+          href={`/training/${p.slug}`}
+          className="transition-colors duration-200 hover:text-signal"
+        >
+          {p.name}
+        </Link>
       </h3>
 
       <div className="relative mt-2 flex items-center gap-3">

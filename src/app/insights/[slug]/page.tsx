@@ -4,11 +4,21 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ArrowLink, Container } from "@/components/ui/Layout";
 import { CTA } from "@/components/sections/HomeSections";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { INSIGHTS } from "@/lib/site";
+import {
+  PUBLISHER,
+  absoluteUrl,
+  breadcrumbSchema,
+  pageMetadata,
+} from "@/lib/seo";
 
 export function generateStaticParams() {
   return INSIGHTS.map((a) => ({ slug: a.slug }));
 }
+
+// Only the slugs above exist; anything else is a 404 rather than a render.
+export const dynamicParams = false;
 
 export async function generateMetadata({
   params,
@@ -18,7 +28,14 @@ export async function generateMetadata({
   const { slug } = await params;
   const a = INSIGHTS.find((x) => x.slug === slug);
   if (!a) return { title: "Insights · Cybaethrex" };
-  return { title: `${a.title} · Cybaethrex`, description: a.dek };
+  return pageMetadata({
+    title: `${a.title} · Cybaethrex`,
+    description: a.dek,
+    path: `/insights/${a.slug}`,
+    type: "article",
+    publishedTime: a.published,
+    modifiedTime: a.updated,
+  });
 }
 
 export default async function InsightPage({
@@ -31,9 +48,34 @@ export default async function InsightPage({
   if (!article) notFound();
 
   const others = INSIGHTS.filter((a) => a.slug !== slug).slice(0, 2);
+  const path = `/insights/${article.slug}`;
 
   return (
     <div className="relative">
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: article.title,
+            description: article.dek,
+            datePublished: article.published,
+            dateModified: article.updated,
+            articleSection: article.tag,
+            url: absoluteUrl(path),
+            mainEntityOfPage: { "@type": "WebPage", "@id": absoluteUrl(path) },
+            image: [absoluteUrl("/og.png")],
+            // Pieces are written by the practice, not a named individual
+            // (the Insights page credits "The practice").
+            author: { "@type": "Organization", name: PUBLISHER.name, url: PUBLISHER.url },
+            publisher: PUBLISHER,
+          },
+          breadcrumbSchema([
+            { name: "Insights", path: "/insights" },
+            { name: article.title, path },
+          ]),
+        ]}
+      />
       <article className="relative pb-16 pt-36 lg:pt-44">
         <div className="field-grid absolute inset-0 -z-30 h-80 opacity-50" aria-hidden />
         <div

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { ContactForm } from "./ContactForm";
 import { SectionHeading } from "@/components/ui/Layout";
@@ -6,11 +8,12 @@ import { Reveal } from "@/components/ui/Reveal";
 import { COMPANY, CONTACT } from "@/lib/content";
 import { Faq } from "@/components/sections/Faq";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact · Cybaethrex",
   description:
     "Scope an assessment, ask about AI security, GRC or engineering work, or enquire about training. Cybaethrex replies within one business day.",
-};
+  path: "/contact",
+});
 
 const FACTS = [
   ["Scoping call", "30 minutes with the practitioner who would lead the work"],
@@ -21,6 +24,7 @@ const FACTS = [
 export default function ContactPage() {
   return (
     <div className="relative min-h-[100svh] px-6 pb-28 pt-36 sm:px-10">
+      <JsonLd data={breadcrumbSchema([{ name: "Contact", path: "/contact" }])} />
       <div
         className="field-grid pointer-events-none absolute inset-0 -z-10 opacity-30 [mask-image:radial-gradient(70%_50%_at_50%_20%,black,transparent)]"
         aria-hidden
@@ -93,9 +97,9 @@ export default function ContactPage() {
                     <Image
                       src={d.photo}
                       alt={`Portrait of ${d.name}`}
-                      width={480}
-                      height={600}
-                      sizes="40px"
+                      // rendered 40px: a 1x/2x srcset, not every device width
+                      width={40}
+                      height={50}
                       className="h-10 w-10 shrink-0 rounded-full border border-line object-cover object-top"
                     />
                     <div>

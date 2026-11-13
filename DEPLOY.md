@@ -21,7 +21,7 @@ npm start        # serve the production build
 
 | Variable | When it is read | Required | Notes |
 | --- | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | **build time** | recommended | Canonical origin used for sitemap, robots, and Open Graph URLs. Defaults to `https://cybaethrex.com`. Must be set before `npm run build`, not after |
+| `NEXT_PUBLIC_SITE_URL` | **build time** | recommended | Canonical origin used for sitemap, robots, and Open Graph URLs. Defaults to `https://www.cybaethrex.com` (the canonical form: www, no trailing slash). Leave unset in production, or set it to exactly that. Must be set before `npm run build`, not after |
 | `CONTACT_TO` | runtime | no | Where enquiries land. Defaults to `support@cybaethrex.com` |
 | `RESEND_API_KEY` | runtime | one of these | Send through Resend |
 | `CONTACT_FROM` | runtime | no | Sender for Resend. Must be on a domain verified in Resend |
@@ -51,7 +51,7 @@ running the standalone server as an unprivileged user.
 
 ```bash
 # 1. build and test locally first
-docker build --build-arg NEXT_PUBLIC_SITE_URL=https://cybaethrex.com -t cybaethrex .
+docker build --build-arg NEXT_PUBLIC_SITE_URL=https://www.cybaethrex.com -t cybaethrex .
 docker run -p 3000:3000 -e RESEND_API_KEY=your_key cybaethrex
 
 # 2. push to ECR
@@ -98,7 +98,7 @@ dependency.
 Cheapest and simplest infrastructure, at the cost of the contact API.
 
 ```bash
-NEXT_PUBLIC_SITE_URL=https://cybaethrex.com npm run build:static   # writes out/
+NEXT_PUBLIC_SITE_URL=https://www.cybaethrex.com npm run build:static   # writes out/
 aws s3 sync out/ s3://your-bucket --delete
 aws cloudfront create-invalidation --distribution-id ABCD --paths "/*"
 ```

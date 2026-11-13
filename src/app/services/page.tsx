@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import {
   ArrowLink,
   Container,
@@ -18,16 +20,19 @@ import {
   byFamily,
 } from "@/lib/services";
 import { DELIVERABLES, ENGAGEMENT_MODELS } from "@/lib/site";
+import { servicePagesFor } from "@/lib/service-pages";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Services · Cybaethrex",
   description:
     "Ten practices across assessment, engineering, build, governance and advisory: application and AI security, DevSecOps, software and dashboard development, ISO and privacy compliance, GRC and technology consulting.",
-};
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (
     <div className="relative">
+      <JsonLd data={breadcrumbSchema([{ name: "Services", path: "/services" }])} />
       <PageHero
         eyebrow="Services"
         title={
@@ -93,13 +98,26 @@ export default function ServicesPage() {
                     </Reveal>
                   ))}
                 </RevealGroup>
+
+                {servicePagesFor(c.id).length ? (
+                  <Reveal className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+                    <span className="mono text-[10px] tracking-[0.14em] text-muted-dim">
+                      IN DEPTH
+                    </span>
+                    {servicePagesFor(c.id).map((sp) => (
+                      <ArrowLink key={sp.slug} href={`/services/${sp.slug}`}>
+                        {sp.name}
+                      </ArrowLink>
+                    ))}
+                  </Reveal>
+                ) : null}
               </div>
             ))}
           </div>
         </Section>
       ))}
 
-      <Section index="06" label="Deliverables">
+      <Section id="deliverables" index="06" label="Deliverables">
         <Heading
           title="What actually arrives."
           lede="An engagement that ends at a slide deck leaves you with an opinion. These are the artefacts every engagement produces."

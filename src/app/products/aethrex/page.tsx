@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, pageMetadata, softwareSchema } from "@/lib/seo";
 import { Heading, PageHero, Section } from "@/components/ui/Layout";
 import { Reveal } from "@/components/ui/Reveal";
 import {
@@ -17,11 +19,12 @@ import {
   AETHREX_VALUE,
 } from "@/lib/products";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Aethrex · Unified Security & AI Security Platform · Cybaethrex",
   description:
     "Aethrex is one platform for exposure management, application security (SAST, SCA, DAST, IAST, RASP), detection and response, endpoint and cloud, AI security and continuous compliance.",
-};
+  path: "/products/aethrex",
+});
 
 function Chips({ label, items }: { label: string; items: string[] }) {
   return (
@@ -46,6 +49,18 @@ export default function AethrexPage() {
 
   return (
     <div className="relative">
+      <JsonLd
+        data={[
+          softwareSchema({
+            name: AETHREX.name,
+            description: AETHREX.description,
+            path: AETHREX.href,
+            category: "SecurityApplication",
+            features: AETHREX.points,
+          }),
+          breadcrumbSchema([{ name: "Products", path: "/products" }, { name: "Aethrex", path: "/products/aethrex" }]),
+        ]}
+      />
       <PageHero
         eyebrow="Aethrex · Unified security & AI security platform"
         title={
