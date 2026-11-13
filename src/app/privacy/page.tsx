@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Heading, PageHero, Section } from "@/components/ui/Layout";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTA } from "@/components/sections/HomeSections";
 import { BRAND, CONTACT } from "@/lib/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy policy · Cybaethrex",
   description:
     "What Cybaethrex collects through this website and the Cybaethrex Publisher marketing app, how it is used and protected, and how to have it deleted.",
-};
+  path: "/privacy",
+});
 
 const UPDATED = "17 October 2026";
 
@@ -115,6 +118,7 @@ const mail = (
 export default function PrivacyPage() {
   return (
     <div className="relative">
+      <JsonLd data={breadcrumbSchema([{ name: "Privacy policy", path: "/privacy" }])} />
       <PageHero
         eyebrow="Privacy policy"
         title={

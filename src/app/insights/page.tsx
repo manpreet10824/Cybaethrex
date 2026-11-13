@@ -1,17 +1,21 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { EditorialRow, PageHero, Section, Heading } from "@/components/ui/Layout";
 import { CTA, Research } from "@/components/sections/HomeSections";
 import { INSIGHTS } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Insights · Cybaethrex",
   description:
     "Positions on AI security, assurance, security engineering and how to buy security testing well.",
-};
+  path: "/insights",
+});
 
 export default function InsightsPage() {
   return (
     <div className="relative">
+      <JsonLd data={breadcrumbSchema([{ name: "Insights", path: "/insights" }])} />
       <PageHero
         eyebrow="Insights"
         title={

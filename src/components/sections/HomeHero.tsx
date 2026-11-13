@@ -11,6 +11,10 @@ import { useMotionFlags } from "@/components/motion/MotionProfile";
 import { cineIn, stagger } from "@/lib/motion";
 import { TOTAL_SERVICES } from "@/lib/services";
 
+const HEADLINE_LEAD = "Where technology, security and trust";
+const HEADLINE_TAIL = "come together.";
+const HEADLINE = `${HEADLINE_LEAD} ${HEADLINE_TAIL}`;
+
 /**
  * Product-style hero: everything centred under a top glow, the headline at
  * display scale with the brand gradient on its final phrase, two actions, and
@@ -61,20 +65,27 @@ export function HomeHero() {
               AI security is the lead practice · EU AI Act ready
             </motion.p>
 
-            <motion.h1
+            {/* The one H1, as plain text. The animated headline below is a
+                visual copy: per-letter spans read as a second, broken copy of
+                the heading to crawlers and screen readers, so it is hidden
+                from both and kept outside the heading. */}
+            <h1 className="sr-only">{HEADLINE}</h1>
+            <motion.p
               variants={reduced ? undefined : cineIn}
-              className="mt-7 text-balance text-[clamp(2.5rem,7.2vw,5.25rem)] leading-[0.98] tracking-[-0.045em]"
+              aria-hidden="true"
+              className="display mt-7 text-balance text-[clamp(2.5rem,7.2vw,5.25rem)] leading-[0.98] tracking-[-0.045em]"
             >
               <AnimatedText
                 bare
-                text="Where technology, security and trust"
+                decorative
+                text={HEADLINE_LEAD}
                 minWeight={380}
                 maxWeight={760}
                 animationDuration={2.4}
                 delayMultiplier={0.04}
               />{" "}
-              <span className="text-grad">come together.</span>
-            </motion.h1>
+              <span className="text-grad">{HEADLINE_TAIL}</span>
+            </motion.p>
 
             <motion.p
               variants={reduced ? undefined : cineIn}

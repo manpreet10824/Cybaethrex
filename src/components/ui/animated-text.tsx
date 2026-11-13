@@ -13,6 +13,11 @@ interface AnimatedTextProps {
   /** lets the effect sit inside an existing heading instead of owning layout */
   className?: string;
   bare?: boolean;
+  /**
+   * The text is a visual copy of a heading rendered elsewhere: leave out the
+   * screen-reader copy, so the words exist once in the document.
+   */
+  decorative?: boolean;
 }
 
 /**
@@ -41,6 +46,7 @@ export function AnimatedText({
   delayMultiplier = 0.25,
   className = "",
   bare = false,
+  decorative = false,
 }: AnimatedTextProps) {
   const containerRef = useRef<HTMLSpanElement>(null);
   const { reduced, ready } = useMotionFlags();
@@ -100,7 +106,7 @@ export function AnimatedText({
     >
       {/* aria-label is not allowed on a plain span, so screen readers get the
           words as text and the per-letter spans stay hidden */}
-      <span className="sr-only">{text}</span>
+      {decorative ? null : <span className="sr-only">{text}</span>}
       {characters}
     </span>
   );

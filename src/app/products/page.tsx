@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { PageHero, Section, Heading } from "@/components/ui/Layout";
 import { RevealGroup } from "@/components/ui/Reveal";
 import { CTA } from "@/components/sections/HomeSections";
 import { ProductCard } from "@/components/sections/Products";
 import { PRODUCTS } from "@/lib/products";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Products · Cybaethrex",
   description:
     "Aethrex, a unified security and AI security platform, and MarkeTrex, an AI marketing agent for social media with human approval on every post.",
-};
+  path: "/products",
+});
 
 export default function ProductsPage() {
   return (
     <div className="relative">
+      <JsonLd data={breadcrumbSchema([{ name: "Products", path: "/products" }])} />
       <PageHero
         eyebrow="Products"
         title={

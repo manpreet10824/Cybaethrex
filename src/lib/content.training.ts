@@ -5,6 +5,10 @@
 
 export type Programme = {
   id: string;
+  /** URL of the programme's own page: /training/<slug> */
+  slug: string;
+  /** sitemap lastmod (YYYY-MM-DD); bump when this programme's content changes */
+  updated: string;
   name: string;
   badge: string;
   duration: string;
@@ -20,6 +24,8 @@ export type Programme = {
 export const PROGRAMMES: Programme[] = [
   {
     id: "ai-security",
+    slug: "ai-security-professional",
+    updated: "2026-10-24",
     name: "AI Security Professional",
     badge: "Flagship",
     duration: "3 months · 60 hrs",
@@ -55,6 +61,8 @@ export const PROGRAMMES: Programme[] = [
   },
   {
     id: "aws-security",
+    slug: "aws-security-professional",
+    updated: "2026-10-24",
     name: "AWS Security Professional",
     badge: "In demand",
     duration: "3 months · 60 hrs",
@@ -92,6 +100,8 @@ export const PROGRAMMES: Programme[] = [
   },
   {
     id: "ceh",
+    slug: "certified-ethical-hacker-ceh",
+    updated: "2026-10-24",
     name: "Certified Ethical Hacker (CEH)",
     badge: "Popular",
     duration: "80 hrs",
@@ -127,6 +137,8 @@ export const PROGRAMMES: Programme[] = [
   },
   {
     id: "oscp",
+    slug: "oscp-preparation-bootcamp",
+    updated: "2026-10-24",
     name: "OSCP Preparation Bootcamp",
     badge: "Advanced",
     duration: "120 hrs",
@@ -164,6 +176,8 @@ export const PROGRAMMES: Programme[] = [
   },
   {
     id: "ai-in-cyber",
+    slug: "ai-in-cybersecurity",
+    updated: "2026-10-24",
     name: "AI in Cybersecurity",
     badge: "AI focus",
     duration: "60 hrs",

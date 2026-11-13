@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { Heading, PageHero, Section, Stat } from "@/components/ui/Layout";
 import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 import { CTA, Credibility } from "@/components/sections/HomeSections";
@@ -6,15 +8,17 @@ import { BRAND, CERTIFICATIONS, COMPANY, PROOF } from "@/lib/content";
 import { IDENTITY, PRACTICE } from "@/lib/site";
 import Image from "next/image";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About · Cybaethrex",
   description:
     "A founder-led security consulting practice built around AI risk, governance and technology advisory. Cyber, Aethics, Rex.",
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
     <div className="relative">
+      <JsonLd data={breadcrumbSchema([{ name: "About", path: "/about" }])} />
       <PageHero
         eyebrow="About"
         title={
@@ -123,9 +127,9 @@ export default function AboutPage() {
                   <Image
                     src={d.photo}
                     alt={`Portrait of ${d.name}, ${d.role} of ${COMPANY.legalName}`}
-                    width={480}
-                    height={600}
-                    sizes="96px"
+                    // rendered 96x120: a 1x/2x srcset, not every device width
+                    width={96}
+                    height={120}
                     className="h-[120px] w-24 shrink-0 rounded-[14px] border border-line object-cover"
                   />
                   <div>

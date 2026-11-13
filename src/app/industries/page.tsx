@@ -1,20 +1,24 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { Heading, PageHero, Section } from "@/components/ui/Layout";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTA } from "@/components/sections/HomeSections";
 import { INDUSTRIES } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Industries · Cybaethrex",
   description:
     "Where our security consulting work concentrates: financial services, healthcare, SaaS, public sector, retail and industrial.",
-};
+  path: "/industries",
+});
 
 export default function IndustriesPage() {
   const proven = INDUSTRIES.filter((i) => i.proven).length;
 
   return (
     <div className="relative">
+      <JsonLd data={breadcrumbSchema([{ name: "Industries", path: "/industries" }])} />
       <PageHero
         eyebrow="Industries"
         title={

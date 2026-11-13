@@ -1,6 +1,7 @@
 import { SERVICE_CATEGORIES } from "./services";
 import { INSIGHTS } from "./site";
 import { PROGRAMMES } from "./content.training";
+import { SERVICE_PAGES } from "./service-pages";
 
 export type SearchGroup =
   | "Practices"
@@ -41,6 +42,7 @@ const PAGES: SearchEntry[] = [
   { id: "p-engage", group: "Pages", title: "Engagement models", sub: "Four ways to work with us", href: "/services#engage", terms: "pricing retainer assessment programme commercial" },
   { id: "p-disclosure", group: "Pages", title: "Responsible disclosure", sub: "Report a security issue", href: "/responsible-disclosure", terms: "vulnerability report security.txt bug bounty" },
   { id: "p-privacy", group: "Pages", title: "Privacy policy", sub: "What we collect and why", href: "/privacy", terms: "privacy data gdpr dpdp personal information cookies" },
+  { id: "p-terms", group: "Pages", title: "Terms of service", sub: "Terms of website use", href: "/terms", terms: "terms conditions legal website use" },
   { id: "p-deletion", group: "Pages", title: "Data deletion", sub: "Remove access, delete your data", href: "/data-deletion", terms: "delete data remove facebook app disconnect erasure" },
 ];
 
@@ -56,6 +58,14 @@ export const SEARCH_INDEX: SearchEntry[] = [
     sub: c.promise,
     href: `/services#${c.id}`,
     terms: `${c.family} ${c.services.join(" ")}`,
+  })),
+  ...SERVICE_PAGES.map((sp) => ({
+    id: `sp-${sp.slug}`,
+    group: "Services" as const,
+    title: sp.name,
+    sub: sp.lede,
+    href: `/services/${sp.slug}`,
+    terms: `${sp.eyebrow} ${sp.whatWeDo.map((w) => w.title).join(" ")}`,
   })),
   ...SERVICE_CATEGORIES.flatMap((c) =>
     c.services.map((s, i) => ({
@@ -80,7 +90,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     group: "Training" as const,
     title: p.name,
     sub: `${p.duration} · ${p.level}`,
-    href: "/training#programmes",
+    href: `/training/${p.slug}`,
     terms: `training course ${p.modules.join(" ")}`,
   })),
   ...PAGES,
