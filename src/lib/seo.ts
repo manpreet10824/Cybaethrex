@@ -94,6 +94,9 @@ export function pageMetadata({
 
 type Json = Record<string, unknown>;
 
+/** @id of the Organization JSON-LD on the homepage. */
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+
 /** The publisher record nested inside Article, Course and product schemas. */
 export const PUBLISHER = {
   "@type": "Organization",
@@ -142,7 +145,7 @@ export function jsonLd(data: Json | Json[]): string {
 
 /**
  * SoftwareApplication record for a product page. No price, offer or rating
- * is included: none is published for either product, and inventing one is
+ * is included: none is published for any product, and inventing one is
  * worse than having no rich result.
  */
 export function softwareSchema(p: {
@@ -161,6 +164,8 @@ export function softwareSchema(p: {
     applicationCategory: p.category,
     operatingSystem: "Web",
     ...(p.features?.length ? { featureList: p.features } : {}),
-    publisher: PUBLISHER,
+    // points at the Organization record on the homepage, so search engines
+    // tie each product to the one Cybaethrex entity rather than a copy
+    publisher: { "@id": ORGANIZATION_ID },
   };
 }

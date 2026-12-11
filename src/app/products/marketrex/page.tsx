@@ -3,7 +3,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, pageMetadata, softwareSchema } from "@/lib/seo";
 import { Heading, PageHero, Section } from "@/components/ui/Layout";
 import { Reveal } from "@/components/ui/Reveal";
-import { ItemGrid, ProductClose } from "@/components/sections/Products";
+import { ItemGrid, ProductClose, ProductHeroActions } from "@/components/sections/Products";
 import {
   MARKETREX,
   MARKETREX_AUDIENCES,
@@ -15,7 +15,7 @@ import {
 } from "@/lib/products";
 
 export const metadata: Metadata = pageMetadata({
-  title: "MarkeTrex · AI Social Media Marketing · Cybaethrex",
+  title: "MarkeTrex – AI Social Media Marketing with Human Approval | Cybaethrex",
   description:
     "MarkeTrex is an AI marketing agent that drafts social posts and creatives for your brands. Your team approves every post before it publishes to Facebook, Instagram, TikTok and LinkedIn.",
   path: "/products/marketrex",
@@ -45,6 +45,7 @@ export default function MarketrexPage() {
           </>
         }
         lede={MARKETREX.description}
+        actions={<ProductHeroActions p={MARKETREX} />}
         meta={[
           { label: "Channels", value: MARKETREX_CHANNELS.join(", ") },
           { label: "Approval", value: "Every post" },
@@ -104,7 +105,7 @@ export default function MarketrexPage() {
           lede="Book a demo and we will walk you through brand setup, AI drafts and approvals. Existing customers can sign in to the portal."
           ctas={[
             MARKETREX.cta,
-            { label: "Sign in to MarkeTrex", href: MARKETREX_URL, external: true },
+            { label: "Open MarkeTrex", href: MARKETREX_URL, external: true },
           ]}
         />
       </Section>
