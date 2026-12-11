@@ -7,6 +7,7 @@ import {
   CapabilityList,
   ItemGrid,
   ProductClose,
+  ProductHeroActions,
 } from "@/components/sections/Products";
 import {
   AETHREX,
@@ -20,7 +21,7 @@ import {
 } from "@/lib/products";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Aethrex · Unified Security & AI Security Platform · Cybaethrex",
+  title: "Aethrex – Unified Security & AI Security Platform | Cybaethrex",
   description:
     "Aethrex is one platform for exposure management, application security (SAST, SCA, DAST, IAST, RASP), detection and response, endpoint and cloud, AI security and continuous compliance.",
   path: "/products/aethrex",
@@ -70,6 +71,7 @@ export default function AethrexPage() {
           </>
         }
         lede={AETHREX.description}
+        actions={<ProductHeroActions p={AETHREX} />}
         meta={[
           { label: "Pillars", value: String(AETHREX_PILLARS.length) },
           { label: "Capabilities", value: String(total) },
@@ -157,7 +159,11 @@ export default function AethrexPage() {
         <ProductClose
           title="See Aethrex on your own environment."
           lede="Start with the module where it hurts most and expand from there. Tell us what you need to secure and we will set up a demo."
-          ctas={[AETHREX.cta, { label: "All products", href: "/products" }]}
+          ctas={[
+            AETHREX.cta,
+            { label: "Open Aethrex", href: AETHREX.appUrl, external: true },
+            { label: "All products", href: "/products" },
+          ]}
         />
       </Section>
     </div>

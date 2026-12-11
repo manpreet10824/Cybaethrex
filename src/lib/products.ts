@@ -27,6 +27,8 @@ export type Product = {
   tagline: string;
   description: string;
   href: string;
+  /** the product's own app, opened by the "Open <Product>" button */
+  appUrl: string;
   /** primary call to action */
   cta: { label: string; href: string; external?: boolean };
   /** what the card lists */
@@ -43,6 +45,7 @@ export const AETHREX: Product = {
   description:
     "One platform across the full security lifecycle: exposure, application, detection, endpoint, cloud, AI and governance, for the team defending a modern, AI-driven enterprise.",
   href: "/products/aethrex",
+  appUrl: "https://aethrex.cybaethrex.com/",
   cta: { label: "Request an Aethrex demo", href: "/contact" },
   points: [
     "Exposure management",
@@ -213,6 +216,7 @@ export const MARKETREX: Product = {
   description:
     "An AI marketing agent that drafts your social posts and creatives. Your team approves every post before it publishes to Facebook, Instagram, TikTok and LinkedIn.",
   href: "/products/marketrex",
+  appUrl: MARKETREX_URL,
   cta: { label: "Book a MarkeTrex demo", href: "/contact" },
   points: [
     "AI-drafted posts and creatives",
@@ -252,4 +256,64 @@ export const MARKETREX_AUDIENCES: Item[] = [
   { name: "Franchise and multi-location brands", body: "On-brand content that's checked before it goes live." },
 ];
 
-export const PRODUCTS: Product[] = [AETHREX, MARKETREX];
+/* -------------------------------------------------------------- Tradaethrex */
+
+/**
+ * Tradaethrex. Everything below is taken from what the app itself states on
+ * its sign-in page: AI research with rule-based risk control, paper trading
+ * only, delayed sample prices, human approval of AI research, every order
+ * risk-checked and logged, not financial advice. Nothing else is claimed.
+ *
+ * TODO(product owner): confirm the audience, markets and instruments covered,
+ * availability (invite-only or open), and any capabilities beyond the above
+ * before adding them here. No clients, results or performance figures are
+ * published, and none should be added for a paper-trading research tool.
+ */
+export const TRADAETHREX_URL = "https://tradaethrex.cybaethrex.com/";
+
+export const TRADAETHREX: Product = {
+  id: "tradaethrex",
+  name: "Tradaethrex",
+  category: "AI trading research · paper trading",
+  tagline: "AI research, with rule-based risk control.",
+  description:
+    "A research prototype for AI-assisted trading research. Ideas are checked against rule-based risk controls and need human approval, and every order is paper trading only: no real orders are placed. Not financial advice.",
+  href: "/products/tradaethrex",
+  appUrl: TRADAETHREX_URL,
+  cta: { label: "Ask about Tradaethrex", href: "/contact" },
+  points: [
+    "AI research, approved by a human",
+    "Rule-based risk control on every order",
+    "Paper trading only, no real orders",
+    "Every order risk-checked and logged",
+    "Not financial advice",
+  ],
+};
+
+export const TRADAETHREX_PRINCIPLES: Item[] = [
+  {
+    name: "AI proposes, a human decides",
+    body: "AI research is a suggestion. It needs human approval before anything acts on it.",
+  },
+  {
+    name: "Rules before orders",
+    body: "Every order passes rule-based risk checks first, and every order is logged.",
+  },
+  {
+    name: "Paper trading only",
+    body: "Orders are simulated. No real orders are recorded and no money is at risk.",
+  },
+  {
+    name: "Research, not advice",
+    body: "Tradaethrex is a research prototype. Nothing it shows is financial advice.",
+  },
+];
+
+export const TRADAETHREX_FACTS: Item[] = [
+  { name: "Market hours at a glance", body: "Local time and open or closed status for London, New York, Frankfurt, Tokyo, Hong Kong and Mumbai." },
+  { name: "Delayed sample prices", body: "Prices shown in the app are delayed sample data." },
+  { name: "Secure sign-in", body: "Sign-in asks for a username, a password and a 6-digit authenticator code." },
+  { name: "Read-only demo", body: "A read-only demo is offered on the sign-in page." },
+];
+
+export const PRODUCTS: Product[] = [AETHREX, MARKETREX, TRADAETHREX];

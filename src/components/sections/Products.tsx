@@ -94,16 +94,46 @@ export function ProductCard({ p }: { p: Product }) {
   );
 }
 
-/** Homepage block: the two products, linking through to their pages. */
+/**
+ * Hero buttons on a product page: a prominent "Open <Product>" that goes to
+ * the product's app, and a quieter secondary link. Same tab on purpose: the
+ * app is the product, not a side trip.
+ */
+export function ProductHeroActions({ p }: { p: Product }) {
+  return (
+    <>
+      <a
+        href={p.appUrl}
+        className="btn-glow group/open inline-flex items-center gap-2 rounded-xl bg-signal px-6 py-3.5 text-[14px] font-semibold text-[var(--on-signal)] transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[var(--signal-hover)] active:scale-[0.97]"
+      >
+        Open {p.name}
+        <ArrowUpRight
+          size={15}
+          strokeWidth={2}
+          className="transition-transform duration-200 group-hover/open:translate-x-0.5 group-hover/open:-translate-y-0.5"
+          aria-hidden
+        />
+      </a>
+      <Link
+        href={p.cta.href}
+        className="inline-flex items-center gap-2 rounded-xl border border-line px-6 py-3.5 text-[14px] font-medium text-ink transition-colors duration-200 hover:border-signal hover:text-signal"
+      >
+        {p.cta.label}
+      </Link>
+    </>
+  );
+}
+
+/** Homepage block: the products, linking through to their pages. */
 export function Products({ index }: { index: string }) {
   return (
     <Section id="products" index={index} label="Products">
       <Heading
         title="Products we build and run."
-        lede="Alongside the consulting practice, we build our own software: Aethrex, a unified security and AI security platform, and MarkeTrex, an AI marketing agent for social media that keeps your team in control."
+        lede="Alongside the consulting practice, we build our own software: Aethrex, a unified security and AI security platform; MarkeTrex, an AI marketing agent for social media that keeps your team in control; and Tradaethrex, AI trading research with rule-based risk control, on paper trading only."
       />
 
-      <RevealGroup as="div" each={0.08} className="mt-12 grid gap-5 lg:grid-cols-2">
+      <RevealGroup as="div" each={0.08} className="mt-12 grid gap-5 lg:grid-cols-3">
         {PRODUCTS.map((p) => (
           <ProductCard key={p.id} p={p} />
         ))}

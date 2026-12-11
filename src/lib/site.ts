@@ -46,6 +46,7 @@ export const NAV: NavGroup[] = [
     items: [
       { label: "Aethrex", href: "/products/aethrex", note: "Unified security & AI security platform" },
       { label: "MarkeTrex", href: "/products/marketrex", note: "AI social media marketing" },
+      { label: "Tradaethrex", href: "/products/tradaethrex", note: "AI trading research, paper trading" },
     ],
   },
   {

@@ -20,11 +20,12 @@ export const dynamic = "force-static";
  * date, so a new entry there is in the sitemap automatically.
  */
 const PAGES: { path: string; priority: number; updated: string }[] = [
-  { path: "/", priority: 1, updated: "2026-11-07" },
+  { path: "/", priority: 1, updated: "2026-12-11" },
   { path: "/services", priority: 0.9, updated: "2026-11-13" },
-  { path: "/products", priority: 0.9, updated: "2026-11-07" },
-  { path: "/products/aethrex", priority: 0.9, updated: "2026-11-07" },
-  { path: "/products/marketrex", priority: 0.9, updated: "2026-11-07" },
+  { path: "/products", priority: 0.9, updated: "2026-12-11" },
+  { path: "/products/aethrex", priority: 0.9, updated: "2026-12-11" },
+  { path: "/products/marketrex", priority: 0.9, updated: "2026-12-11" },
+  { path: "/products/tradaethrex", priority: 0.9, updated: "2026-12-11" },
   { path: "/industries", priority: 0.7, updated: "2026-10-24" },
   { path: "/insights", priority: 0.7, updated: "2026-11-07" },
   { path: "/about", priority: 0.6, updated: "2026-11-08" },

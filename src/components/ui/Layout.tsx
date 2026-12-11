@@ -149,11 +149,14 @@ export function PageHero({
   title,
   lede,
   meta,
+  actions,
 }: {
   eyebrow: string;
   title: React.ReactNode;
   lede?: string;
   meta?: { label: string; value: string }[];
+  /** buttons under the lede, e.g. a product page's "Open <Product>" */
+  actions?: React.ReactNode;
 }) {
   const { reduced } = useMotionFlags();
 
@@ -194,6 +197,15 @@ export function PageHero({
             >
               {lede}
             </motion.p>
+          ) : null}
+
+          {actions ? (
+            <motion.div
+              variants={reduced ? undefined : cineIn}
+              className="mt-9 flex flex-wrap items-center justify-center gap-3"
+            >
+              {actions}
+            </motion.div>
           ) : null}
 
           {meta?.length ? (

@@ -11,6 +11,7 @@ import { COMPANY, CONTACT, ENGAGEMENT, SOCIAL } from "@/lib/content";
 import {
   HOME_DESCRIPTION,
   HOME_TITLE,
+  ORGANIZATION_ID,
   SITE_URL,
   absoluteUrl,
   pageMetadata,
@@ -29,7 +30,7 @@ export const metadata: Metadata = pageMetadata({
 const ORGANIZATION = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": `${SITE_URL}/#organization`,
+  "@id": ORGANIZATION_ID,
   name: COMPANY.legalName,
   legalName: COMPANY.legalName,
   alternateName: "Cybaethrex",

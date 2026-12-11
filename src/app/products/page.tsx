@@ -8,9 +8,9 @@ import { ProductCard } from "@/components/sections/Products";
 import { PRODUCTS } from "@/lib/products";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Products · Cybaethrex",
+  title: "Products – Aethrex, MarkeTrex and Tradaethrex | Cybaethrex",
   description:
-    "Aethrex, a unified security and AI security platform, and MarkeTrex, an AI marketing agent for social media with human approval on every post.",
+    "Software built by Cybaethrex: Aethrex, a unified security and AI security platform; MarkeTrex, AI social media marketing with human approval; and Tradaethrex, AI trading research on paper trading.",
   path: "/products",
 });
 
@@ -25,12 +25,12 @@ export default function ProductsPage() {
             Products from <span className="text-signal">Cybaethrex</span>.
           </>
         }
-        lede="Two products from the Cybaethrex team. Aethrex secures the full lifecycle, from exposure and applications to cloud, AI and compliance, on one platform. MarkeTrex drafts your social media content with AI and lets your team approve every post."
+        lede="Three products from the Cybaethrex team. Aethrex secures the full lifecycle, from exposure and applications to cloud, AI and compliance, on one platform. MarkeTrex drafts your social media content with AI and lets your team approve every post. Tradaethrex is AI trading research with rule-based risk control, on paper trading only."
         meta={[
           { label: "Aethrex", value: "Security & AI security" },
-          { label: "Aethrex pillars", value: "6" },
           { label: "MarkeTrex", value: "AI social marketing" },
-          { label: "MarkeTrex channels", value: "4" },
+          { label: "Tradaethrex", value: "AI trading research" },
+          { label: "Products", value: "3" },
         ]}
       />
 
@@ -39,7 +39,7 @@ export default function ProductsPage() {
           title="Pick the product, then see it in full."
           lede="Each product has its own page with every capability, how it works and who it is for."
         />
-        <RevealGroup as="div" each={0.08} className="mt-12 grid gap-5 lg:grid-cols-2">
+        <RevealGroup as="div" each={0.08} className="mt-12 grid gap-5 lg:grid-cols-3">
           {PRODUCTS.map((p) => (
             <div key={p.id} id={p.id} className="h-full scroll-mt-28">
               <ProductCard p={p} />
